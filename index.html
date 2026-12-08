@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINA - Registrar Transação</title>
+    <!-- Framework Tailwind CSS -->
+    <script src="https://tailwindcss.com"></script>
+    <!-- Arquivo CSS separado -->
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body class="bg-gray-100 text-gray-800 antialiased">
+
+    <div class="pagina flex flex-col md:flex-row min-h-screen">
+
+        <!-- Menu Lateral -->
+        <aside class="menu-lateral w-full md:w-64 p-6 md:py-8 md:px-6 flex-shrink-0">
+
+            <h1 class="logo text-3xl font-bold tracking-wide mb-5 md:mb-14">FINA</h1>
+
+            <p class="titulo-menu text-xs font-semibold uppercase tracking-wider mb-3 md:mb-6">MENU PRINCIPAL</p>
+
+            <nav class="flex flex-row flex-wrap md:flex-col gap-2">
+                <a href="#" class="block px-3.5 py-2.5 md:py-3.5 rounded-lg text-sm">Dashboard</a>
+                <a href="#" class="ativo block px-3.5 py-2.5 md:py-3.5 rounded-lg text-sm font-medium">Transações</a>
+                <a href="#" class="block px-3.5 py-2.5 md:py-3.5 rounded-lg text-sm">Contas</a>
+                <a href="#" class="block px-3.5 py-2.5 md:py-3.5 rounded-lg text-sm">Relatórios</a>
+                <a href="#" class="block px-3.5 py-2.5 md:py-3.5 rounded-lg text-sm">Configurações</a>
+            </nav>
+
+        </aside>
+
+        <!-- Conteúdo Principal -->
+        <main class="conteudo flex-1 py-6 px-4 sm:py-10 sm:px-6 flex flex-col items-center">
+
+            <div class="w-full max-w-[850px]">
+
+                <!-- Cabeçalho -->
+                <header class="cabecalho mb-7">
+                    <h2 class="text-2xl font-bold text-gray-900">Registrar transação</h2>
+                    <p class="text-sm text-gray-500 mt-1">Preencha as informações da sua movimentação financeira.</p>
+                </header>
+
+                <!-- Caixa do Formulário -->
+                <section class="formulario bg-white p-5 sm:p-9 rounded-xl">
+
+                    <form id="form-transacao" class="space-y-6">
+
+                        <div class="campo flex flex-col">
+                            <label for="descricao" class="text-sm font-bold text-gray-700 mb-2.5">Descrição</label>
+                            <input
+                                type="text"
+                                id="descricao"
+                                class="w-full p-3.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20"
+                                placeholder="Ex: Compra no supermercado"
+                                required>
+                        </div>
+
+                        <div class="linha grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                            <div class="campo flex flex-col">
+                                <label for="valor" class="text-sm font-bold text-gray-700 mb-2.5">Valor (R$)</label>
+                                <input
+                                    type="number"
+                                    id="valor"
+                                    step="0.01"
+                                    min="0.01"
+                                    class="w-full p-3.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20"
+                                    placeholder="0,00"
+                                    required>
+                            </div>
+
+                            <div class="campo flex flex-col">
+                                <label for="data" class="text-sm font-bold text-gray-700 mb-2.5">Data</label>
+                                <input
+                                    type="date"
+                                    id="data"
+                                    class="w-full p-3.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20"
+                                    required>
+                            </div>
+
+                        </div>
+
+                        <div class="campo flex flex-col">
+                            <label class="text-sm font-bold text-gray-700 mb-2.5">Tipo de movimentação</label>
+
+                            <div class="opcoes grid grid-cols-1 sm:grid-cols-2 gap-5">
+
+                                <label class="opcao despesa flex items-center gap-2.5 p-4 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 font-bold text-sm">
+                                    <input
+                                        type="radio"
+                                        name="tipo"
+                                        value="despesa"
+                                        class="w-auto accent-red-600"
+                                        required
+                                        checked>
+                                    Despesa
+                                </label>
+
+                                <label class="opcao receita flex items-center gap-2.5 p-4 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 font-bold text-sm">
+                                    <input
+                                        type="radio"
+                                        name="tipo"
+                                        value="receita"
+                                        class="w-auto accent-green-600"
+                                        required>
+                                    Receita
+                                </label>
+
+                            </div>
+                        </div>
+
+                        <div class="linha grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                            <div class="campo flex flex-col">
+                                <label for="categoria" class="text-sm font-bold text-gray-700 mb-2.5">Categoria</label>
+
+                                <select id="categoria" class="w-full p-3.5 border border-gray-300 rounded-lg text-sm bg-white focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20" required>
+                                    <option value="">Selecione uma categoria</option>
+                                    <option value="Alimentação">Alimentação</option>
+                                    <option value="Saúde">Saúde</option>
+                                    <option value="Transporte">Transporte</option>
+                                    <option value="Lazer">Lazer</option>
+                                    <option value="Moradia">Moradia</option>
+                                    <option value="Salário">Salário</option>
+                                    <option value="Outros">Outros</option>
+                                </select>
+                            </div>
+
+                            <div class="campo flex flex-col">
+                                <label for="conta" class="text-sm font-bold text-gray-700 mb-2.5">Conta</label>
+
+                                <select id="conta" class="w-full p-3.5 border border-gray-300 rounded-lg text-sm bg-white focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20" required>
+                                    <option value="">Selecione uma conta</option>
+                                    <option value="Conta corrente">Conta corrente</option>
+                                    <option value="Conta poupança">Conta poupança</option>
+                                    <option value="Dinheiro">Dinheiro</option>
+                                    <option value="Cartão">Cartão</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div class="campo flex flex-col">
+                            <label for="observacao" class="text-sm font-bold text-gray-700 mb-2.5">Observações</label>
+
+                            <textarea
+                                id="observacao"
+                                rows="4"
+                                class="w-full p-3.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20"
+                                placeholder="Adicione alguma observação..."></textarea>
+                        </div>
+
+                        <div class="botoes flex flex-col-reverse sm:flex-row justify-end gap-4 pt-2">
+
+                            <button type="reset" class="botao cancelar w-full sm:w-auto px-6 py-3.5 rounded-lg text-sm font-bold">
+                                Cancelar
+                            </button>
+
+                            <button type="submit" class="botao salvar w-full sm:w-auto px-6 py-3.5 rounded-lg text-sm font-bold">
+                                Salvar transação
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script>
+        const formulario = document.getElementById("form-transacao");
+        const campoData = document.getElementById("data");
+
+        // Define a data de hoje como limite máximo
+        const hoje = new Date();
+        const ano = hoje.getFullYear();
+        const mes = String(hoje.getMonth() + 1).padStart(2, "0");
+        const dia = String(hoje.getDate()).padStart(2, "0");
+
+        const dataAtual = `${ano}-${mes}-${dia}`;
+        campoData.max = dataAtual;
+
+        // Verifica os campos ao tentar salvar
+        formulario.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            if (campoData.value > dataAtual) {
+                alert("A data da transação não pode ser futura!");
+                return;
+            }
+
+            alert("Transação validada com sucesso!");
+        });
+    </script>
+
+</body>
+</html>
